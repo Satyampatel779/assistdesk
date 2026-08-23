@@ -8,6 +8,7 @@ Pipeline:
   4. Return the answer plus a trace of what happened
 """
 import os
+import re
 import json
 import logging
 
@@ -52,6 +53,10 @@ def _ask_agent(question: str, conversation_id: str | None):
                 if t:
                     parts.append(t)
         text = "\n".join(parts) or str(response)
+    # The model occasionally emits file-search-style reference markers
+    # (e.g. 【4:0†source】) despite instructions; doc_id citations in the
+    # Sources line are the contract, so strip the markers deterministically.
+    text = re.sub(r"【[^】]*】", "", text)
     return text, conversation_id
 
 

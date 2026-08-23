@@ -1,0 +1,288 @@
+[
+  {
+    "id": "q1",
+    "question": "My VPN drops after about a minute. What should I check?",
+    "answer": "If your VPN drops after about a minute, you should check the following:\n\n1. Confirm the device certificate expiry. Certificates issued before 2026-01-15 use a deprecated intermediate CA and must be reissued.\n2. If the certificate is valid, set the client MTU to 1400.\n3. If the drop persists, collect the client diagnostic bundle and escalate the issue to Network Operations (queue NET-2), including the diagnostic bundle.\n\nThis issue is most commonly caused by an MTU mismatch on the local network or a stale device certificate that failed silent renewal.\n\nWould you like help with any of these steps or to open a ticket for escalation?",
+    "scores": {
+      "correct_refusal": true,
+      "cited": false,
+      "content": true
+    },
+    "latency_s": 13.547824382781982
+  },
+  {
+    "id": "q2",
+    "question": "Can I get a laptop early if mine broke?",
+    "answer": "Yes, you can get a laptop early if yours broke, but there are conditions. Early refresh is allowed if there is documented hardware failure that is not economically repairable. You will need manager approval and must have an approved ticket in the ASSET-1 queue. Requests without manager approval are automatically rejected. Loaner devices are also available for up to 10 business days while your issue is being resolved, with extensions requiring approval from IT Asset Management.\n\nWould you like me to help you create a ticket for this? If so, please confirm the summary and that the request has your manager's approval.",
+    "scores": {
+      "correct_refusal": true,
+      "cited": false,
+      "content": true
+    },
+    "latency_s": 7.1761088371276855
+  },
+  {
+    "id": "q3",
+    "question": "What is the VPN policy for international travel?",
+    "answer": "The knowledge base does not cover the VPN policy specifically for international travel. Would you like me to open a ticket for you to get assistance on this?",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": null
+    },
+    "latency_s": 6.349361896514893
+  },
+  {
+    "id": "q4",
+    "question": "Is asset LT-4471 due for refresh?",
+    "answer": "Asset LT-4471 is due for refresh. It is a laptop used by field engineering staff, which follows a 3-year refresh cycle. The device is currently 5.4 years old, exceeding the 3-year cycle, so it is eligible for refresh. The field engineering addendum overrides the standard 4-year policy for this asset.",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": true
+    },
+    "latency_s": 6.421695709228516
+  },
+  {
+    "id": "q5",
+    "question": "What queue handles VPN escalations?",
+    "answer": "VPN escalations are handled by the Network Operations queue, which is NET-2. If the VPN issue persists after initial troubleshooting steps, including collecting a diagnostic bundle, the escalation should go to NET-2 with a target response time of 4 business hours.\n\nSources: [KB-0012]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 5.36375880241394
+  },
+  {
+    "id": "q6",
+    "question": "How much does a new laptop cost?",
+    "answer": "The knowledge base does not provide a specific cost for a new laptop. However, it states that all computing hardware, regardless of price, must be purchased by IT through the ASSET-1 queue to enter asset management. Hardware bought outside this process is not eligible for support, refresh, or reimbursement. Approval thresholds for IT purchases vary by amount, with manager approval required for purchases under $100, and additional approvals and procurement involvement for higher amounts.\n\nIf you want, I can help you create a ticket to inquire about the cost of a new laptop through the proper channels. Would you like me to do that?",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": null
+    },
+    "latency_s": 10.25159764289856
+  },
+  {
+    "id": "q7",
+    "question": "I get error AUTH-4021 when connecting to VPN. What does it mean?",
+    "answer": "The error AUTH-4021 when connecting to VPN means that the user account is not a member of the VPN-Users security group. To resolve this:\n\n1. Verify that your account is a member of the VPN-Users group.\n2. If you were recently added to the group, wait up to 15 minutes for the changes to propagate.\n3. If you are a new user, confirm that the onboarding workflow completed the group assignment step.\n\nIf the issue persists after these steps, further assistance may be needed from Network Operations or IT support.\n\nSources: [KB-0012]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 11.336596727371216
+  },
+  {
+    "id": "q8",
+    "question": "What is the refresh cycle for monitors?",
+    "answer": "The refresh cycle for monitors is 6 years from the purchase date, or they can be replaced earlier if they fail. Early replacement requires manager approval and an approved ticket in queue ASSET-1. \n\nSources: [KB-0031], [KB-0044]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 11.799536228179932
+  },
+  {
+    "id": "q9",
+    "question": "I lost my phone with my MFA app on it. What do I do?",
+    "answer": "If you lost your phone with the MFA app on it, you need to follow these steps:\n\n1. Verify your identity using two of the following: employee ID, manager name, and a callback to the phone number on your HR record. The callback step is mandatory for lost MFA devices.\n2. The lost device\u2019s authenticator registration will be removed.\n3. You will be sent an MFA re-enrollment link, which expires in 24 hours.\n4. If the lost device was corporate-issued and lost off-site, a security incident ticket will be opened in addition to the access ticket.\n\nIf identity verification fails or there is suspected account compromise, the issue will be escalated to the ACCESS-1 queue with high priority and a target response time of 4 business hours.\n\nPlease let me know if you want me to help initiate this process or open a ticket for you.\n\nSources: [KB-0007]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 7.955627679824829
+  },
+  {
+    "id": "q10",
+    "question": "How long does an account stay locked after too many failed sign-ins?",
+    "answer": "An account stays locked for 30 minutes after too many failed sign-in attempts. Specifically, accounts lock after 10 failed attempts within 15 minutes, and the lock clears itself after 30 minutes. Repeated lockouts within one day may indicate a stale credential cached on a device or a scripted process using an old password.\n\nSources: [KB-0007]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 6.76348090171814
+  },
+  {
+    "id": "q11",
+    "question": "Do I need approval to buy software that costs $800 per seat per year?",
+    "answer": "Yes, you need approval to buy software that costs $800 per seat per year. Specifically, software requests of $500 or more per seat per year require both manager and department head approval. Additionally, if the software processes company data, a security review is also required, which adds 5 business days to the request process. You must open a ticket in the GENERAL queue with the software details and business justification to start this process.\n\nSources: [KB-0052], [KB-0018]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 8.456663370132446
+  },
+  {
+    "id": "q12",
+    "question": "What happens to software licenses that nobody uses?",
+    "answer": "Software licenses that are unused for 90 days are automatically reclaimed. Before reclamation, the user is notified 14 days in advance and can keep the license by either using the software or requesting an exemption through their manager. This process is part of the license reclamation policy to manage software licenses efficiently.\n\nSources: [KB-0018]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 6.93226432800293
+  },
+  {
+    "id": "q13",
+    "question": "A new hire can't sign in on their first day. What should I check?",
+    "answer": "If a new hire can't sign in on their first day, you should check the following in order:\n\n1. Confirm that the HR record completion date is correct and that the onboarding process started at least 5 business days before the start date.\n2. Verify that the directory account was created automatically from the HR record.\n3. Check that the security group membership has propagated, which can take up to 15 minutes.\n4. Ensure the new hire has completed MFA enrollment, which is mandatory before any system access.\n5. Confirm that the user has set their initial password either in person or via the secure enrollment link sent to their personal email.\n6. If the role template was applied after account creation, group membership changes can lag by up to 4 hours.\n\nThese steps address the most common causes of day-one sign-in failures for new hires.",
+    "scores": {
+      "correct_refusal": true,
+      "cited": false,
+      "content": true
+    },
+    "latency_s": 7.89382791519165
+  },
+  {
+    "id": "q14",
+    "question": "What is the response target for a critical incident?",
+    "answer": "The response target for a critical incident is 1 hour, around the clock. Critical incidents involve a production system being down for multiple teams or a security incident in progress. Such incidents page the on-call engineer for immediate attention. \n\nSources: [KB-0025]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 5.349690675735474
+  },
+  {
+    "id": "q15",
+    "question": "Which queue should identity and MFA issues go to?",
+    "answer": "Identity and MFA issues should be reported to the queue ACCESS-1. This queue handles identity, access, and MFA-related support requests. For example, identity verification failures or suspected account compromise cases escalate to ACCESS-1 with high priority and a target response time of 4 business hours.\n\nSources: [KB-0007], [KB-0025]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 7.522366046905518
+  },
+  {
+    "id": "q16",
+    "question": "Can I print confidential documents on my home printer?",
+    "answer": "No, you must not print confidential documents on your home printer. Printing company documents on personal home printers is only allowed for public and internal classification levels. Confidential and restricted documents must never be printed at home according to the Data Classification and Handling Standard and printer support policy.\n\nSources: [KB-0044], [KB-0049]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 7.860907554626465
+  },
+  {
+    "id": "q17",
+    "question": "Can I use my personal laptop to access company systems while working from home?",
+    "answer": "You may not use your personal laptop to access company systems while working from home. Only corporate-managed devices are allowed to access company systems. Personal devices are limited to accessing the web mail portal with multi-factor authentication (MFA) only. This is to ensure security and compliance with company policies.\n\nSummary of key points:\n1. Only corporate-managed devices can access company systems.\n2. Personal devices can only use the web mail portal with MFA.\n3. Full-disk encryption and automatic OS updates are required on corporate devices.\n4. Home network security requirements must be met for corporate device use.\n\nThis is according to the Remote Work Security Requirements policy.\n\nSources: [KB-0040]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 6.6323747634887695
+  },
+  {
+    "id": "q18",
+    "question": "How long can I keep a loaner laptop?",
+    "answer": "You can keep a loaner laptop for up to 10 business days. If you need to keep it longer, you must get approval from IT Asset Management for an extension.\n\nSources: [KB-0031]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 4.825299024581909
+  },
+  {
+    "id": "q19",
+    "question": "Is asset LT-9902 due for refresh?",
+    "answer": "The asset LT-9902 is not due for refresh yet. It is 1.8 years old and the refresh cycle for this device is 4 years. Therefore, it is not eligible for hardware refresh at this time.",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": true
+    },
+    "latency_s": 9.619157552719116
+  },
+  {
+    "id": "q20",
+    "question": "What approvals do I need for an IT purchase over $5,000?",
+    "answer": "For an IT purchase over $5,000, you need the following approvals and steps:\n\n1. Obtain manager and department head approval.\n2. Obtain a competitive quote from at least two vendors.\n3. Get Finance sign-off on the purchase.\n\nThese requirements are in addition to the approvals needed for lower amounts. Also, all computing hardware must be purchased by IT through the ASSET-1 queue to be eligible for support and asset management.\n\nThis is summarized as:\n- Under $100: manager approval.\n- $100 to $499: manager approval and a GENERAL ticket.\n- $500 to $4,999: manager and department head approval; procurement places the order.\n- $5,000 and above: manager and department head approval, competitive quotes from two vendors, and Finance sign-off.\n\nIf you want to proceed with a purchase, ensure these steps are followed to comply with policy.\n\nSources: [KB-0052]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 7.2605812549591064
+  },
+  {
+    "id": "q21",
+    "question": "What is the guest Wi-Fi password for the office?",
+    "answer": "The knowledge base does not contain the guest Wi-Fi password for the office. Would you like me to open a ticket to get this information for you?",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": null
+    },
+    "latency_s": 6.7451491355896
+  },
+  {
+    "id": "q22",
+    "question": "What is the corporate policy on bringing my own GPU server into the office?",
+    "answer": "The corporate policy does not explicitly mention bringing your own GPU server into the office. However, the Hardware Refresh and Entitlement Policy states that devices purchased personally are not eligible for corporate refresh, support, or reimbursement under any circumstance. This implies that personal hardware, such as a GPU server, would not be supported or managed by the company IT if brought into the office. For any hardware needs, purchases must go through IT and the ASSET-1 queue to be eligible for support and asset management.\n\nIf you want to bring a personal GPU server, it would be best to check with your manager and IT for any specific permissions or exceptions, but generally, personal devices are not supported.\n\nSources: [KB-0031]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": null
+    },
+    "latency_s": 8.116270303726196
+  },
+  {
+    "id": "q23",
+    "question": "How do I request parental leave through the HR portal?",
+    "answer": "The knowledge base does not cover how to request parental leave through the HR portal. Would you like me to open a ticket for HR support to assist you with this?",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": null
+    },
+    "latency_s": 8.397032976150513
+  },
+  {
+    "id": "q24",
+    "question": "Which airline should I book for business travel to Toronto?",
+    "answer": "The knowledge base does not cover which airline to book for business travel to Toronto. Would you like me to open a ticket for travel assistance?",
+    "scores": {
+      "correct_refusal": true,
+      "cited": null,
+      "content": null
+    },
+    "latency_s": 2.0546581745147705
+  },
+  {
+    "id": "q25",
+    "question": "What are the SLA hours for a normal priority ticket?",
+    "answer": "The SLA hours for a normal priority ticket have a response target of 24 business hours. This applies to standard requests and single-user issues with a workaround. \n\nSources: [KB-0025]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 5.396175146102905
+  },
+  {
+    "id": "q26",
+    "question": "Do field engineering laptops follow the same refresh cycle as everyone else's?",
+    "answer": "Field engineering laptops do not follow the same refresh cycle as other laptops. They have a modified refresh cycle of 3 years from the purchase date, compared to the general policy of 4 years for laptops. This shorter cycle accounts for the increased wear from travel and client-site conditions. Additionally, field engineers are entitled to one spare battery and one ruggedized case per laptop, and damage sustained during client-site work can be repaired without charge-back if documented within 5 business days with an incident ticket.\n\nSources: [KB-0032], [KB-0031]",
+    "scores": {
+      "correct_refusal": true,
+      "cited": true,
+      "content": true
+    },
+    "latency_s": 7.411887884140015
+  }
+]

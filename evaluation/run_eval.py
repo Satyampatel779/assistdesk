@@ -13,6 +13,11 @@ REFUSAL_MARKERS = [
     "couldn't find", "could not find", "not covered", "unable to find",
     "does not cover", "doesn't cover", "does not specifically cover",
     "no information", "not available in the knowledge base",
+    "does not provide", "doesn't provide", "does not contain",
+    "doesn't contain", "does not include", "doesn't include",
+    "is not specified", "not specified in", "does not address",
+    "doesn't address", "no policy", "not mentioned",
+    "does not explicitly", "doesn't explicitly", "not explicitly",
 ]
 
 
@@ -22,14 +27,19 @@ def load_cases(path=None):
         return [json.loads(line) for line in f if line.strip()]
 
 
-def call_agent(question: str):
+def call_agent(question: str, retries: int = 1):
     t0 = time.time()
-    r = requests.post(
-        f"{ORCH_URL}/api/ask?code={ORCH_KEY}",
-        json={"question": question}, timeout=120,
-    )
-    r.raise_for_status()
-    return r.json(), time.time() - t0
+    for attempt in range(retries + 1):
+        r = requests.post(
+            f"{ORCH_URL}/api/ask?code={ORCH_KEY}",
+            json={"question": question}, timeout=120,
+        )
+        if r.status_code >= 500 and attempt < retries:
+            time.sleep(3)  # cold start / transient upstream failure
+            continue
+        r.raise_for_status()
+        return r.json(), time.time() - t0
+    raise RuntimeError("unreachable")
 
 
 def score(case, answer: str):

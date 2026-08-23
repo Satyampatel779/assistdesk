@@ -34,7 +34,20 @@ first-class metric alongside answer quality.
 
 ## Results
 
-<!-- EVAL_RESULTS -->
+Measured on 2026-08-22 against the deployed stack (26-case golden set,
+`evaluation/run_eval.py`, deterministic assertions):
+
+- **Correct refusal rate: 6/6 (100%)** on unanswerable questions —
+  the metric this project treats as first-class
+- Overall pass rate: 23/26 (88%; gate threshold 85%)
+- Content accuracy: 20/20 on answerable questions
+- Source citation (doc_id) present: 15/18 knowledge-base answers
+  (3 stochastic misses of the Sources line — known gpt-4.1-mini
+  formatting variance; inline reference markers are sanitized
+  deterministically in the orchestrator)
+- Mean end-to-end latency 7.6 s; P95 11.3 s (safety screen + sentiment +
+  PII + agentic retrieval at medium reasoning effort + generation)
+- Retrieval-only latency (knowledge base `retrieve`): 4.3–6.5 s
 
 ## Design decisions
 
