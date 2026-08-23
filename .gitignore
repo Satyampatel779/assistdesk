@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+env.azure.ps1
+local.settings.json
+.azure/
+.python_packages/
+bin/
+obj/
+*.log

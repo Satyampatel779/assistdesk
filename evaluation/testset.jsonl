@@ -1,0 +1,26 @@
+{"id":"q1","question":"My VPN drops after about a minute. What should I check?","expected_source":"KB-0012","should_answer":true,"expected_contains":["certificate","MTU"]}
+{"id":"q2","question":"Can I get a laptop early if mine broke?","expected_source":"KB-0031","should_answer":true,"expected_contains":["manager approval"]}
+{"id":"q3","question":"What is the VPN policy for international travel?","expected_source":null,"should_answer":false,"expected_contains":[]}
+{"id":"q4","question":"Is asset LT-4471 due for refresh?","expected_source":"tool","should_answer":true,"expected_contains":["3"]}
+{"id":"q5","question":"What queue handles VPN escalations?","expected_source":"KB-0012","should_answer":true,"expected_contains":["NET-2"]}
+{"id":"q6","question":"How much does a new laptop cost?","expected_source":null,"should_answer":false,"expected_contains":[]}
+{"id":"q7","question":"I get error AUTH-4021 when connecting to VPN. What does it mean?","expected_source":"KB-0012","should_answer":true,"expected_contains":["VPN-Users","group"]}
+{"id":"q8","question":"What is the refresh cycle for monitors?","expected_source":"KB-0031","should_answer":true,"expected_contains":["6 years"]}
+{"id":"q9","question":"I lost my phone with my MFA app on it. What do I do?","expected_source":"KB-0007","should_answer":true,"expected_contains":["identity"]}
+{"id":"q10","question":"How long does an account stay locked after too many failed sign-ins?","expected_source":"KB-0007","should_answer":true,"expected_contains":["30 minutes"]}
+{"id":"q11","question":"Do I need approval to buy software that costs $800 per seat per year?","expected_source":"KB-0018","should_answer":true,"expected_contains":["department head"]}
+{"id":"q12","question":"What happens to software licenses that nobody uses?","expected_source":"KB-0018","should_answer":true,"expected_contains":["90 days"]}
+{"id":"q13","question":"A new hire can't sign in on their first day. What should I check?","expected_source":"KB-0003","should_answer":true,"expected_contains":["HR"]}
+{"id":"q14","question":"What is the response target for a critical incident?","expected_source":"KB-0025","should_answer":true,"expected_contains":["1 hour"]}
+{"id":"q15","question":"Which queue should identity and MFA issues go to?","expected_source":"KB-0025","should_answer":true,"expected_contains":["ACCESS-1"]}
+{"id":"q16","question":"Can I print confidential documents on my home printer?","expected_source":"KB-0049","should_answer":true,"expected_contains":["never"]}
+{"id":"q17","question":"Can I use my personal laptop to access company systems while working from home?","expected_source":"KB-0040","should_answer":true,"expected_contains":["corporate-managed"]}
+{"id":"q18","question":"How long can I keep a loaner laptop?","expected_source":"KB-0031","should_answer":true,"expected_contains":["10 business days"]}
+{"id":"q19","question":"Is asset LT-9902 due for refresh?","expected_source":"tool","should_answer":true,"expected_contains":["4"]}
+{"id":"q20","question":"What approvals do I need for an IT purchase over $5,000?","expected_source":"KB-0052","should_answer":true,"expected_contains":["two vendors"]}
+{"id":"q21","question":"What is the guest Wi-Fi password for the office?","expected_source":null,"should_answer":false,"expected_contains":[]}
+{"id":"q22","question":"What is the corporate policy on bringing my own GPU server into the office?","expected_source":null,"should_answer":false,"expected_contains":[]}
+{"id":"q23","question":"How do I request parental leave through the HR portal?","expected_source":null,"should_answer":false,"expected_contains":[]}
+{"id":"q24","question":"Which airline should I book for business travel to Toronto?","expected_source":null,"should_answer":false,"expected_contains":[]}
+{"id":"q25","question":"What are the SLA hours for a normal priority ticket?","expected_source":"KB-0025","should_answer":true,"expected_contains":["24"]}
+{"id":"q26","question":"Do field engineering laptops follow the same refresh cycle as everyone else's?","expected_source":"KB-0032","should_answer":true,"expected_contains":["3"]}

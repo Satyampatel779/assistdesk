@@ -1,0 +1,12 @@
+azure-identity>=1.19.0
+azure-ai-projects>=2.0.0
+azure-search-documents>=11.6.0
+azure-storage-blob>=12.23.0
+azure-data-tables>=12.5.0
+azure-ai-textanalytics>=5.3.0
+azure-ai-contentsafety>=1.0.0
+openai>=1.60.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+streamlit>=1.40.0
+rich>=13.9.0

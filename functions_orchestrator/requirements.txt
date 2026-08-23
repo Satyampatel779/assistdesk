@@ -1,0 +1,5 @@
+azure-functions
+azure-identity>=1.19.0
+azure-ai-projects>=2.0.0
+azure-ai-contentsafety>=1.0.0
+azure-ai-textanalytics>=5.3.0

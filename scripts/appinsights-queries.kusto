@@ -1,0 +1,28 @@
+// AssistDesk — Application Insights queries for the demo.
+// Open in: Azure portal -> appi-assistdesk-ad47343 -> Logs
+
+// 1. End-to-end pipeline requests (orchestrator /api/ask)
+requests
+| where timestamp > ago(1h)
+| where name contains "ask"
+| project timestamp, name, duration, resultCode, operation_Id
+| order by timestamp desc
+
+// 2. Where the time goes: dependency latency breakdown (P95)
+dependencies
+| where timestamp > ago(1h)
+| summarize avg(duration), percentile(duration, 95), count() by target, name
+| order by percentile_duration_95 desc
+
+// 3. MCP tool invocations on the tool server
+requests
+| where timestamp > ago(1h)
+| where cloud_RoleName contains "mcp"
+| project timestamp, name, duration, resultCode
+| order by timestamp desc
+
+// 4. Failures anywhere in the pipeline
+exceptions
+| where timestamp > ago(24h)
+| project timestamp, cloud_RoleName, type, outerMessage
+| order by timestamp desc

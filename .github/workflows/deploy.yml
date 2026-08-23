@@ -1,0 +1,69 @@
+name: Deploy AssistDesk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy MCP function app
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ secrets.FUNC_MCP_NAME }}
+          package: functions_mcp
+          scm-do-build-during-deployment: true
+          enable-oryx-build: true
+
+  deploy-orchestrator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy orchestrator function app
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ secrets.FUNC_ORCH_NAME }}
+          package: functions_orchestrator
+          scm-do-build-during-deployment: true
+          enable-oryx-build: true
+
+  evaluate:
+    needs: [deploy-mcp, deploy-orchestrator]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install requests rich
+      - name: Run evaluation gate
+        env:
+          ORCH_URL: ${{ secrets.ORCH_URL }}
+          ORCH_KEY: ${{ secrets.ORCH_KEY }}
+        run: python evaluation/run_eval.py
