@@ -11,7 +11,7 @@ bin/
 obj/
 *.log
 
-# Personal notes and local backups: never commit
-docs/interview-guide.html
+# Local notes and backups: never commit
+docs/*.html
 *.bak
 env.azure.ps1*
