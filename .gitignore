@@ -10,3 +10,8 @@ local.settings.json
 bin/
 obj/
 *.log
+
+# Personal notes and local backups: never commit
+docs/interview-guide.html
+*.bak
+env.azure.ps1*

@@ -14,4 +14,4 @@ az search service delete --name $env:SEARCH_NAME --resource-group $env:RG --yes
 Write-Host ""
 Write-Host "Paused. Remaining idle cost is well under `$1/month."
 Write-Host "The agent's knowledge tool will fail until you run scripts/resume-costs.ps1."
-Write-Host "Run the resume script 1-2 days BEFORE the interview, not the morning of."
+Write-Host "Run the resume script 1-2 days BEFORE a demo, not the morning of."
